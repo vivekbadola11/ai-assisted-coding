@@ -19,5 +19,9 @@
     "test:api": "npm test -w api",
     "test:web": "npm test -w web",
     "typecheck": "npm run typecheck -w api && npm run typecheck -w web"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
   }
 }
