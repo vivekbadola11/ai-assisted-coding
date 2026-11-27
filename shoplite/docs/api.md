@@ -11,6 +11,12 @@ Errors look like `{ "error": "message" }`.
 | GET | `/api/products/feed?limit=20&cursor=` | Cursor paging for infinite scroll. Returns `{ items, nextCursor }`; pass `nextCursor` back until it is `null` |
 | GET | `/api/products/:id` | 404 for unknown or discontinued products |
 
+## Categories
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/api/categories` | `[{ slug, name, productCount }]`, sorted by name. Counts active products only; a category with none shows `0` |
+
 ## Carts
 
 | Method | Path | Body |

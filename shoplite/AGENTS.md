@@ -28,7 +28,6 @@ Training repo: some bugs are deliberate and tracked in `tickets/`.
 - Routes throw `HttpError(status, message)` for expected errors.
 - SQL is always parameterised (`?`). Schema changes = a new migration file; never edit a shipped one.
 - Money: round every amount with `roundMoney()` from `api/src/lib/money.ts`. Rules in `docs/business-rules.md`.
-- Web: use `useAppDispatch` / `useAppSelector`; style with `web/src/design/tokens.ts` and `<Button>`.
 - Add or update a test with every behaviour change, and run `npm run test:api` before saying you're done.
 
 ## Don't
