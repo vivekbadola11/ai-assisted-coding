@@ -85,8 +85,8 @@ claude plugin install superpowers@claude-plugins-official --scope project
 
 1. `claude plugin details superpowers@claude-plugins-official`: 15 skills, 1 hook, and about 850 tokens added to
    **every** session.
-2. `git diff .claude/settings.json`: the only change in the repo is one line under
-   `enabledPlugins`. Commit it, and teammates are asked to install the same plugin.
+2. `git diff .claude/settings.json`: the only change in the repo is a new `enabledPlugins`
+   block. Commit it, and teammates are asked to install the same plugin.
 
 ### B3. Use it: SHOP-100
 
