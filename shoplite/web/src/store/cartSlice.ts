@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice, isFulfilled, isPending, isRejected, type PayloadAction } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSelector, createSlice, isFulfilled, isPending, isRejected, type PayloadAction } from '@reduxjs/toolkit';
 import { api, type CartDto, type CartLineDto, type OrderDto, type Totals } from '../api/client';
 import type { RootState } from './index';
 
@@ -117,15 +117,36 @@ const cartSlice = createSlice({
 export const { setSearchQuery, dismissLastOrder } = cartSlice.actions;
 export default cartSlice.reducer;
 
-/** Everything the cart panel renders. */
-export const selectCartView = (state: RootState) => ({
-  lines: state.cart.items.map((item) => ({ ...item, lineTotal: item.unitPrice * item.quantity })),
-  itemCount: state.cart.items.reduce((count, item) => count + item.quantity, 0),
-  totals: state.cart.totals,
-  couponCode: state.cart.couponCode,
-  // Lets the cart highlight lines that match what the shopper is searching for.
-  query: state.cart.searchQuery.toLowerCase(),
-  status: state.cart.status,
-  error: state.cart.error,
-  lastOrder: state.cart.lastOrder,
-});
+/**
+ * Everything the cart panel renders. Memoized on the cart's own fields only, so
+ * unrelated updates (like typing in the search box) return the same object and
+ * don't re-render the panel. Don't add searchQuery here: use selectLineMatchesSearch.
+ */
+export const selectCartView = createSelector(
+  [
+    (state: RootState) => state.cart.items,
+    (state: RootState) => state.cart.totals,
+    (state: RootState) => state.cart.couponCode,
+    (state: RootState) => state.cart.status,
+    (state: RootState) => state.cart.error,
+    (state: RootState) => state.cart.lastOrder,
+  ],
+  (items, totals, couponCode, status, error, lastOrder) => ({
+    lines: items.map((item) => ({ ...item, lineTotal: item.unitPrice * item.quantity })),
+    itemCount: items.reduce((count, item) => count + item.quantity, 0),
+    totals,
+    couponCode,
+    status,
+    error,
+    lastOrder,
+  }),
+);
+
+/**
+ * Whether a cart line matches what the shopper is searching for. Returns a boolean,
+ * so a line only re-renders when its highlight actually turns on or off.
+ */
+export const selectLineMatchesSearch = (state: RootState, name: string): boolean => {
+  const query = state.cart.searchQuery.toLowerCase();
+  return query !== '' && name.toLowerCase().includes(query);
+};

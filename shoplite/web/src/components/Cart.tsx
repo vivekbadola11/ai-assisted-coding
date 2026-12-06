@@ -1,7 +1,7 @@
 import { tokens } from '../design/tokens';
 import { useRenderCount } from '../debug/useRenderCount';
 import { formatINR } from '../format';
-import { checkout, dismissLastOrder, removeFromCart, selectCartView } from '../store/cartSlice';
+import { checkout, dismissLastOrder, removeFromCart, selectCartView, selectLineMatchesSearch } from '../store/cartSlice';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { Button } from './Button';
 import { CartSummary } from './CartSummary';
@@ -52,25 +52,7 @@ export function Cart() {
       ) : (
         <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: tokens.space.sm }}>
           {view.lines.map((line) => (
-            <li
-              key={line.productId}
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                gap: tokens.space.sm,
-                background: view.query && line.name.toLowerCase().includes(view.query) ? tokens.color.highlight : undefined,
-              }}
-            >
-              <span>
-                {line.quantity} × {line.name}
-              </span>
-              <span style={{ display: 'flex', gap: tokens.space.sm }}>
-                {formatINR(line.lineTotal)}
-                <Button variant="link" size="sm" aria-label={`Remove ${line.name}`} onClick={() => dispatch(removeFromCart(line.productId))}>
-                  ✕
-                </Button>
-              </span>
-            </li>
+            <CartLine key={line.productId} line={line} />
           ))}
         </ul>
       )}
@@ -83,5 +65,37 @@ export function Cart() {
         Checkout
       </Button>
     </aside>
+  );
+}
+
+type CartLineView = ReturnType<typeof selectCartView>['lines'][number];
+
+/**
+ * One cart line. It reads its own search highlight, so typing in the search box
+ * re-renders only the lines whose highlight changes, never the whole cart panel.
+ */
+function CartLine({ line }: { line: CartLineView }) {
+  const dispatch = useAppDispatch();
+  const highlighted = useAppSelector((state) => selectLineMatchesSearch(state, line.name));
+
+  return (
+    <li
+      style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        gap: tokens.space.sm,
+        background: highlighted ? tokens.color.highlight : undefined,
+      }}
+    >
+      <span>
+        {line.quantity} × {line.name}
+      </span>
+      <span style={{ display: 'flex', gap: tokens.space.sm }}>
+        {formatINR(line.lineTotal)}
+        <Button variant="link" size="sm" aria-label={`Remove ${line.name}`} onClick={() => dispatch(removeFromCart(line.productId))}>
+          ✕
+        </Button>
+      </span>
+    </li>
   );
 }

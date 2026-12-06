@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { CartDto } from '../api/client';
-import reducer, { addToCart, loadCart, setSearchQuery } from './cartSlice';
+import reducer, {
+  addToCart,
+  loadCart,
+  selectCartView,
+  selectLineMatchesSearch,
+  setSearchQuery,
+  type CartState,
+} from './cartSlice';
+import type { RootState } from './index';
 
 const cart: CartDto = {
   id: 7,
@@ -38,5 +46,37 @@ describe('cartSlice', () => {
     );
     expect(state.status).toBe('failed');
     expect(state.error).toBe('Product is out of stock');
+  });
+});
+
+describe('cart selectors (SHOP-106)', () => {
+  const asRoot = (cartState: CartState) => ({ cart: cartState }) as RootState;
+  const loaded = reducer(undefined, loadCart.fulfilled(cart, 'request-1'));
+
+  it('returns the same cart view while the shopper types in the search box', () => {
+    const before = selectCartView(asRoot(loaded));
+    const typedM = reducer(loaded, setSearchQuery('m'));
+    const typedMu = reducer(typedM, setSearchQuery('mu'));
+
+    // Same reference, so useSelector sees no change and <Cart> doesn't re-render.
+    expect(selectCartView(asRoot(typedM))).toBe(before);
+    expect(selectCartView(asRoot(typedMu))).toBe(before);
+  });
+
+  it('returns a new cart view when the cart itself changes', () => {
+    const before = selectCartView(asRoot(loaded));
+    const updated: CartDto = { ...cart, items: [{ ...cart.items[0], quantity: 3 }] };
+    const after = selectCartView(asRoot(reducer(loaded, addToCart.fulfilled(updated, 'request-3', { productId: 1 }))));
+
+    expect(after).not.toBe(before);
+    expect(after.itemCount).toBe(3);
+    expect(after.lines[0].lineTotal).toBe(1497);
+  });
+
+  it('highlights cart lines that match the search, ignoring case', () => {
+    const name = 'Cotton Crew T-Shirt';
+    expect(selectLineMatchesSearch(asRoot(loaded), name)).toBe(false);
+    expect(selectLineMatchesSearch(asRoot(reducer(loaded, setSearchQuery('CREW'))), name)).toBe(true);
+    expect(selectLineMatchesSearch(asRoot(reducer(loaded, setSearchQuery('mug'))), name)).toBe(false);
   });
 });
