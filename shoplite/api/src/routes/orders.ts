@@ -20,6 +20,14 @@ interface OrderRow {
   created_at: string;
 }
 
+interface OrderItemRow {
+  orderId: number;
+  productId: number;
+  name: string;
+  quantity: number;
+  unitPrice: number;
+}
+
 function toOrderDto(row: OrderRow) {
   return {
     id: row.id,
@@ -111,16 +119,24 @@ export function registerOrderRoutes(router: Router<Deps>): void {
       .prepare('SELECT * FROM orders WHERE customer_id = ? ORDER BY created_at DESC')
       .all(customerId) as unknown as OrderRow[];
 
-    const result = orders.map((order) => {
-      const items = db
-        .prepare(
-          `SELECT oi.product_id AS productId, p.name, oi.quantity, oi.unit_price AS unitPrice
-           FROM order_items oi JOIN products p ON p.id = oi.product_id
-           WHERE oi.order_id = ?`,
-        )
-        .all(order.id);
-      return { ...toOrderDto(order), items };
-    });
+    // One query for every order's items (SHOP-108), instead of one query per order.
+    const itemRows = db
+      .prepare(
+        `SELECT oi.order_id AS orderId, oi.product_id AS productId, p.name, oi.quantity, oi.unit_price AS unitPrice
+         FROM order_items oi JOIN products p ON p.id = oi.product_id
+         WHERE oi.order_id IN (SELECT id FROM orders WHERE customer_id = ?)
+         ORDER BY oi.order_id, oi.product_id`,
+      )
+      .all(customerId) as unknown as OrderItemRow[];
+
+    const itemsByOrder = new Map<number, Omit<OrderItemRow, 'orderId'>[]>();
+    for (const { orderId, ...item } of itemRows) {
+      const list = itemsByOrder.get(orderId);
+      if (list) list.push(item);
+      else itemsByOrder.set(orderId, [item]);
+    }
+
+    const result = orders.map((order) => ({ ...toOrderDto(order), items: itemsByOrder.get(order.id) ?? [] }));
 
     return { status: 200, body: { orders: result } };
   });
