@@ -15,7 +15,7 @@ that the agent mustn't read. Run them from inside `shoplite/` as `../labs/...`.
 | 4 | [MCPs and plugins](04-mcp/) | Both | `t4-start`* | DB MCP (`scripts/db-mcp.ts`), Superpowers plugin, SHOP-113, SHOP-100 |
 | 5 | [Token optimisation & context](05-context/) | Both | `t5-start`* | SHOP-106, `/context`, `/compact`, `/clear` |
 | 6 | [Security, secrets & PII](06-security/) | Both | `t6-start`* | Deny rules, a PreToolUse hook, SHOP-107 |
-| 7 | [Subagents](07-subagents/) | Claude Code | `t7-start`* | SHOP-108, 109, 110 |
+| 7 | [Subagents](07-subagents/) | Claude Code | `t7-start`* | log-analyst and sql-specialist subagents, SHOP-109, SHOP-108 |
 
 \* Tags for topics 3–7 are added when those labs are recorded.
 
