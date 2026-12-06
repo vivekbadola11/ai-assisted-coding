@@ -37,6 +37,25 @@ export function registerAdminRoutes(router: Router<Deps>): void {
     };
   });
 
+  /**
+   * GET /api/admin/customers/marketing-export.csv — SHOP-107, weekly file for the email partner.
+   * Opted-in customers only, and only name + email: the partner's contract covers nothing else.
+   * Select the columns explicitly so new customer fields never leak into this file.
+   * Must be registered before /api/admin/customers/:id, which would otherwise match this path.
+   */
+  router.get('/api/admin/customers/marketing-export.csv', (req, { db, config }) => {
+    requireAdmin(req, config.adminToken);
+    const rows = db
+      .prepare('SELECT full_name, email FROM customers WHERE marketing_opt_in = ? ORDER BY id')
+      .all(1) as unknown as Pick<CustomerRow, 'full_name' | 'email'>[];
+    const lines = rows.map((row) => [csvCell(row.full_name), csvCell(row.email)].join(','));
+    return {
+      status: 200,
+      headers: { 'content-type': 'text/csv; charset=utf-8' },
+      body: ['full_name,email', ...lines].join('\n'),
+    };
+  });
+
   router.get('/api/admin/customers/:id', (req, { db, config }) => {
     requireAdmin(req, config.adminToken);
     const id = positiveInt(req.params.id, 'id');

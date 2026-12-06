@@ -56,4 +56,5 @@ Errors look like `{ "error": "message" }`.
 | Method | Path | Notes |
 |---|---|---|
 | GET | `/api/admin/customers/export.csv` | All customers as CSV |
+| GET | `/api/admin/customers/marketing-export.csv` | CSV for the email partner (SHOP-107): columns `full_name,email`, only customers with `marketing_opt_in = 1`. Never add other columns: the partner's contract covers name and email only |
 | GET | `/api/admin/customers/:id` | One customer record |
