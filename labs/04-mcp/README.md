@@ -3,13 +3,13 @@
 **Tools:** Claude Code (both parts also work in Cursor) · **Time:** about 30 minutes · **Starts at:** `t4-start`
 
 ```bash
-git switch -c lab4/<your-name> t4-start   # cloned from GitHub? run `git fetch --tags` first
+git switch -c lab4/<your-name> t4-start   # cloned from GitHub? run `git fetch --tags --force` first
 npm install && npm run setup && npm test     # npm install adds the MCP SDK this lab needs
 ```
 
-Topic 3 gave the agent lasting instructions. This lab gives it **reach**: an MCP server lets
-it fetch facts from the system where they live, and a plugin installs a whole set of skills
-and tools with one command.
+Topic 3 gave the agent instructions it follows in every session. This lab **connects it to your
+systems**: an MCP server lets it fetch facts from the system where they live, and a plugin
+installs a whole set of skills and tools with one command.
 
 | | What it is | Where it's configured | Claude Code | Cursor |
 |---|---|---|---|---|
