@@ -3,6 +3,12 @@
 Base URL in development: `http://localhost:4000`. All bodies are JSON.
 Errors look like `{ "error": "message" }`.
 
+## Health
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/api/health` | For the load balancer. No auth. `200 { status: "ok", db: "ok" }`, or `503 { status: "error", db: "error" }` if the DB query fails |
+
 ## Products
 
 | Method | Path | Notes |

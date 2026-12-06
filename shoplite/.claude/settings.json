@@ -11,5 +11,8 @@
     "ask": [
       "Bash(git push *)"
     ]
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true
   }
 }

@@ -6,6 +6,7 @@ import type { Logger } from './lib/logger.ts';
 import { registerAdminRoutes } from './routes/admin.ts';
 import { registerCartRoutes } from './routes/carts.ts';
 import { registerCategoryRoutes } from './routes/categories.ts';
+import { registerHealthRoutes } from './routes/health.ts';
 import { registerOrderRoutes } from './routes/orders.ts';
 import { registerProductRoutes } from './routes/products.ts';
 import { registerWishlistRoutes } from './routes/wishlist.ts';
@@ -21,6 +22,7 @@ export interface Deps {
 
 export function buildRouter(): Router<Deps> {
   const router = new Router<Deps>();
+  registerHealthRoutes(router);
   registerProductRoutes(router);
   registerCategoryRoutes(router);
   registerCartRoutes(router);
