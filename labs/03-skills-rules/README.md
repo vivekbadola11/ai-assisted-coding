@@ -3,7 +3,7 @@
 **Tools:** Claude Code (the rule and the skill also work in Cursor) · **Time:** about 40 minutes · **Starts at:** `t3-start`
 
 ```bash
-git switch -c lab3/<your-name> t3-start   # cloned from GitHub? run `git fetch --tags` first
+git switch -c lab3/<your-name> t3-start   # cloned from GitHub? run `git fetch --tags --force` first
 npm install && npm run setup && npm test     # everything green before you start
 ```
 

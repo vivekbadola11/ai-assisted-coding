@@ -37,19 +37,23 @@ Start with `docs/architecture.md`.
 
 The course labs (lab sheets, prompts and checks) live in a separate `labs/` folder
 **next to** this folder, not inside it. Open only `shoplite/` in Claude Code or Cursor,
-so the agent can't read the expected answers. Git tags mark where each lab starts and ends:
+so the agent can't read the expected answers. Git tags mark where each lab starts. Each
+`tN-start` includes the reference solutions of every topic before it:
 
 | Tag | State |
 |---|---|
-| `t1-start` | Fresh project (this is `main`) |
-| `t1-end` / `t2-start` | After Topic 1: project context files (`AGENTS.md`, `CLAUDE.md`), `TAX_RATE` fixed |
-| `t2-end` | After Topic 2: SHOP-113 minimum order value, SHOP-101, 104 and 105 fixed, SHOP-103 investigation, SHOP-102 plan and API |
+| `t1-start` | Fresh project, with deliberate setup problems for Lab 1 |
+| `t2-start` | After Topic 1: project context files (`AGENTS.md`, `CLAUDE.md`), `TAX_RATE` fixed |
+| `t3-start` | After Topic 2: SHOP-113, SHOP-101, 104 and 105 fixed, SHOP-102 plan and API |
+| `t4-start` | After Topic 3: the add-api-endpoint skill, web rule, team permissions, SHOP-111 |
+| `t5-start` | After Topic 4: the shoplite-db MCP server, Superpowers enabled, SHOP-100 |
+| `t6-start` | After Topic 5: SHOP-106 fixed |
+| `t7-start` | After Topic 6: the protect-secrets hook, SHOP-107 |
 
-Jump to a checkpoint on a new branch so you can play freely:
+`main` is the end of the course: every topic's reference solution, including Topic 7's.
+Don't do the labs on `main`. Start each lab from its tag, on your own branch:
 
 ```bash
-git fetch --tags
-git switch -c my-topic-2 t2-start
+git fetch --tags --force
+git switch -c lab2/<your-name> t2-start
 ```
-
-The reference solutions are on the `solutions` branch. Try the lab first.

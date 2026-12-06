@@ -3,7 +3,7 @@
 **Tools:** Claude Code (every prompt works the same in Cursor) · **Time:** about 40 minutes · **Starts at:** `t2-start`
 
 ```bash
-git switch -c lab2/<your-name> t2-start   # cloned from GitHub? run `git fetch --tags` first
+git switch -c lab2/<your-name> t2-start   # cloned from GitHub? run `git fetch --tags --force` first
 npm install && npm run setup && npm test     # everything green before you start
 ```
 

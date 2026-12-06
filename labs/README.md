@@ -11,13 +11,15 @@ that the agent mustn't read. Run them from inside `shoplite/` as `../labs/...`.
 |---|---|---|---|---|
 | 1 | [Installation, setup & daily use](01-setup/) | Claude Code + Cursor | `t1-start` | `.env`, `/init`, basic commands |
 | 2 | [Prompt engineering](02-prompting/) | Claude Code | `t2-start` | SHOP-113, SHOP-103, SHOP-102 |
-| 3 | [Skills and rules](03-skills-rules/) | Both | `t3-start`* | SHOP-111, `docs/design-system.md`, `settings.json` |
-| 4 | [MCPs and plugins](04-mcp/) | Both | `t4-start`* | DB MCP (`scripts/db-mcp.ts`), Superpowers plugin, SHOP-113, SHOP-100 |
-| 5 | [Token optimisation & context](05-context/) | Both | `t5-start`* | SHOP-106, `/context`, `/compact`, `/clear` |
-| 6 | [Security, secrets & PII](06-security/) | Both | `t6-start`* | Deny rules, a PreToolUse hook, SHOP-107 |
-| 7 | [Subagents](07-subagents/) | Claude Code | `t7-start`* | log-analyst and sql-specialist subagents, SHOP-109, SHOP-108 |
+| 3 | [Skills and rules](03-skills-rules/) | Both | `t3-start` | SHOP-111, `docs/design-system.md`, `settings.json` |
+| 4 | [MCPs and plugins](04-mcp/) | Both | `t4-start` | DB MCP (`scripts/db-mcp.ts`), Superpowers plugin, SHOP-113, SHOP-100 |
+| 5 | [Token optimisation & context](05-context/) | Both | `t5-start` | SHOP-106, `/context`, `/compact`, `/clear` |
+| 6 | [Security, secrets & PII](06-security/) | Both | `t6-start` | Deny rules, a PreToolUse hook, SHOP-107 |
+| 7 | [Subagents](07-subagents/) | Claude Code | `t7-start` | log-analyst and sql-specialist subagents, SHOP-109, SHOP-108 |
 
-\* Tags for topics 3–7 are added when those labs are recorded.
+Start every lab from its tag, not from `main`: `main` already has every lab's solution.
+Each tag includes the reference solutions of the topics before it, so you can start any lab
+even if you skipped one.
 
 ## Ground rules for every lab
 

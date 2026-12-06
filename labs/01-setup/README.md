@@ -1,6 +1,6 @@
 # Lab 1 · Installation, setup & daily use
 
-**Tools:** Claude Code and Cursor · **Time:** about 60 minutes · **Starts at:** `t1-start` (`main`)
+**Tools:** Claude Code and Cursor · **Time:** about 60 minutes · **Starts at:** `t1-start`
 
 By the end you will have both tools installed and signed in, ShopLite running,
 a project context file that both tools read, and you will have used every
@@ -70,7 +70,10 @@ Clone the course repo, or unzip `AI_Assisted_Coding_course.zip`. Either way you 
 ```bash
 git clone https://github.com/vivekbadola11/ai-assisted-coding.git
 cd ai-assisted-coding/shoplite
+git switch -c lab1/<your-name> t1-start
 ```
+
+`main` has every lab's solution already, so start from the `t1-start` tag, on your own branch.
 
 **Don't run `npm install` yet.** Let the agent find what's wrong.
 
