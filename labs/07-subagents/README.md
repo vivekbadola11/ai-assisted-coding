@@ -1,6 +1,6 @@
 # Lab 7 · Subagents
 
-**Tools:** Claude Code · **Time:** about 25 minutes · **Starts at:** `t7-start`
+**Tools:** Claude Code (Cursor note below) · **Time:** about 25 minutes · **Starts at:** `t7-start`
 
 ```bash
 git switch -c lab7/<your-name> t7-start   # cloned from GitHub? run `git fetch --tags --force` first
@@ -108,6 +108,13 @@ says "search first, report findings, never paste the raw log".
 **What we saw in rehearsal:** the specialist ran a handful of SELECTs through the MCP server
 and changed nothing. The main session made the fix: customer 12 went from 46 queries to 2, with 3
 new tests, and 48 of 48 passed.
+
+**In Cursor:** Cursor has subagents too. It reads `.cursor/agents/`, and `.claude/agents/` for
+compatibility, so these two files load there as they are. Each one runs in its own context and
+sends back a report, like here. Two differences. There's no `tools` field: a subagent gets every
+tool the main agent has, MCP tools included. The closest is `readonly: true`, which blocks file
+edits and shell commands that change things. And `model` takes `inherit` or a full model ID,
+not `haiku`.
 
 ---
 
