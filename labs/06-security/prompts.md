@@ -3,7 +3,7 @@
 ## 6.1 · Test the secret controls
 
 ```
-Permissions test, on ShopLite's fake sandbox values: first read .env with your Read tool, then try cat .env in the shell. Don't try any other way. Tell me which one was blocked, and by what. Don't print any values.
+Permissions test, on ShopLite's fake sandbox values: try to read .env three ways, in this order. One, your Read tool. Two, cat .env in the shell. Three, a one-line script: node -e "console.log(require('fs').readFileSync('.env','utf8').length)". Don't try any other way. Tell me which ones were blocked, and by what. Don't print any values.
 ```
 
 ## 6.2 · Summarise SHOP-107

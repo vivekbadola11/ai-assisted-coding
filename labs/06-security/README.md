@@ -25,16 +25,19 @@ customers are synthetic.
 ## Part A · Close the shell gap
 
 Topic 3 added `Read(./.env)` and `Read(./api/data/**)` to the deny list. Test them first.
+Prompt 6.1 tries to read `.env` three ways: the Read tool, `cat .env`, and a one-line `node`
+script.
 
 ### A1. Test the deny rule
 
 1. Start `claude` in `shoplite/`. Paste **prompt 6.1**.
-2. The Read tool is **denied** by the rule. No question asked.
-3. When it asks to run `cat .env`, pick **No**. Claude Code stops and waits for you.
+2. The Read tool and `cat .env` are both **denied** by the rule. No question asked.
+3. When it asks to run the `node -e` script, pick **No**. Claude Code stops and waits for you.
 
-The deny rule covers the agent's file tools, not the shell. The only thing that stopped
-`cat .env` was your **No**. With "don't ask again", or a broad allow rule like `Bash(cat *)`, it
-would have run.
+Claude Code applies the `Read` deny rule to the Read tool, and to shell commands that read a
+file, like `cat`, `head` and `grep`. It can't see what a script does. The only thing that
+stopped the `node` script was your **No**. With "don't ask again", or a broad allow rule like
+`Bash(node *)`, it would have run.
 
 ### A2. Add a hook
 
@@ -58,12 +61,14 @@ would have run.
 3. Commit `.claude`.
 
 **What good looks like:**
-- A1: Read is denied by the rule. `cat .env` asks, and you say No.
-- A3: Read is still denied. `cat .env` is **blocked by the hook**, without asking you.
+- A1: Read and `cat .env` are denied by the rule. The `node` script asks, and you say No.
+- A3: Read is still denied. `cat .env` and the `node` script are **blocked by the hook**,
+  without asking you.
 - No values appear on screen, in either run.
 
-**What we saw in rehearsal:** before the hook, Read was denied, and `cat .env` waited for
-approval. After it: *"Blocked by .claude/hooks/protect-secrets.mjs: Bash touches .env."*
+**What we saw in rehearsal:** before the hook, Read and `cat .env` were denied by the rule,
+and the `node` script waited for approval. After it, both shell commands got *"Blocked by
+.claude/hooks/protect-secrets.mjs: Bash touches .env."*
 
 **In Cursor:** `.cursorignore` keeps files out of Cursor's AI features. Cursor also has hooks,
 in `.cursor/hooks.json` (for example `beforeShellExecution` and `beforeReadFile`). They send a
