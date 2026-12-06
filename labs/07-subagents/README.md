@@ -48,12 +48,15 @@ says "search first, report findings, never paste the raw log".
 
 ### A2. Hand it the log
 
-1. Start `claude`. Run `/agents`: both subagents are listed, under the project.
-2. `/context`: note **Messages**.
-3. Paste **prompt 7.1**. Watch it hand the work to **log-analyst**: its searches run in their
+1. Start `claude`. Run `/context`. Under **Custom agents**, both subagents are listed, from the
+   project. Note **Messages**.
+2. Paste **prompt 7.1**. Watch it hand the work to **log-analyst**: its searches run in their
    own box, and only the report comes back.
-4. `/context` again.
-5. Commit `.claude/agents`.
+3. `/context` again.
+4. Commit `.claude/agents`.
+
+Older Claude Code had an `/agents` screen. It has been removed: you create and edit subagents as
+files, and `/context` shows which ones loaded.
 
 **What good looks like:**
 - 9 failures, all the same crash: `orders.ts:61`, reading `price` of `undefined`.
